@@ -1,0 +1,17 @@
+[project]
+name = "cdk-challenge"
+version = "0.1.0"
+description = "CDK Challenge"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "aws-cdk-lib==2.215.0",
+    "constructs>=10.0.0,<11.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+    "pytest==8.4.2",
+    "ruff>=0.14.6",
+]

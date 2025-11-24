@@ -1,58 +1,64 @@
+### CDK で lambda 関数をデプロイ
 
-# Welcome to your CDK Python project!
+- lambda_code/lambda_stack.py ... デプロイ用の詳細設定ファイル
+- lambda_code/index.js ... lambda 関数で実際に実行するコード
+- app.py ... 実行ファイル
 
-This is a blank project for CDK development with Python.
+```sh
+$ cdk init app --language python
+$ touch pyproject.toml
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+[project]
+name = "cdk-challenge"
+version = "0.1.0"
+description = "CDK Challenge"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = []
 
-This project is set up like a standard Python project.  The initialization
-process also creates a virtualenv within this project, stored under the `.venv`
-directory.  To create the virtualenv it assumes that there is a `python3`
-(or `python` for Windows) executable in your path with access to the `venv`
-package. If for any reason the automatic creation of the virtualenv fails,
-you can create the virtualenv manually.
+$ uv add -r requirements.txt
+$ uv add --dev -r requirements-dev.txt
+$ rm requirements.txt
+$ rm requirements-dev.txt
 
-To manually create a virtualenv on MacOS and Linux:
+$ uv sync --dev
 
+# 環境変数
+$ brew install direnv
+$ touch .envrc
+$ cp .envrc.example .envrc
+$ direnv allow
+
+# profile の設定
+- IAM -> ユーザー -> ユーザー名選択 -> セキュリティ認証情報タブ でアカウントキーを作成
+  - 下記のコマンド実行時にアクセスキーIDとシークレットキーを入力
+  - default output format
+$ aws configure
+- `.aws/config / や `.aws/credencials`を見るとprofile name がわかるので、.envrc に反映する
+
+# 初期設定
+$ uv run cdk bootstrap \
+  --profile $AWS_PROFILE_NAME \
+  --region ap-northeast-1
+
+
+# デプロイ
+$ uv run cdk deploy \
+  --profile $AWS_PROFILE_NAME \
+  --region ap-northeast-1
+
+# クリーンアップ
+$ uv run cdk destroy \
+  --profile $AWS_PROFILE_NAME \
+  --region ap-northeast-1
 ```
-$ python3 -m venv .venv
+
+- ruff
+```sh
+$ uv run ruff check . --fix
+$ uv run ruff format .
 ```
 
-After the init process completes and the virtualenv is created, you can use the following
-step to activate your virtualenv.
-
-```
-$ source .venv/bin/activate
-```
-
-If you are a Windows platform, you would activate the virtualenv like this:
-
-```
-% .venv\Scripts\activate.bat
-```
-
-Once the virtualenv is activated, you can install the required dependencies.
-
-```
-$ pip install -r requirements.txt
-```
-
-At this point you can now synthesize the CloudFormation template for this code.
-
-```
-$ cdk synth
-```
-
-To add additional dependencies, for example other CDK libraries, just add
-them to your `setup.py` file and rerun the `pip install -r requirements.txt`
-command.
-
-## Useful commands
-
- * `cdk ls`          list all stacks in the app
- * `cdk synth`       emits the synthesized CloudFormation template
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk docs`        open CDK documentation
-
-Enjoy!
+### 参考
+- [Python での AWS CDK の使用](https://docs.aws.amazon.com/ja_jp/cdk/v2/guide/work-with-cdk-python.html)
+- [AWS CDK を使用した Lambda 関数のデプロイ](https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/lambda-cdk-tutorial.html)
