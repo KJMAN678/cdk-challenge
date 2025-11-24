@@ -36,11 +36,16 @@ $ direnv allow
 $ aws configure
 - `.aws/config / や `.aws/credencials`を見るとprofile name がわかるので、.envrc に反映する
 
+# 生成された CloudFormation を目視で確認
+$ uv run cdk synth
+
+# デプロイされたスタックとローカルの差分を確認
+$ uv run cdk diff
+
 # 初期設定
 $ uv run cdk bootstrap \
   --profile $AWS_PROFILE_NAME \
   --region ap-northeast-1
-
 
 # デプロイ
 $ uv run cdk deploy \
@@ -57,6 +62,11 @@ $ uv run cdk destroy \
 ```sh
 $ uv run ruff check . --fix
 $ uv run ruff format .
+```
+
+- aws-cdk-lib のバージョン確認
+```sh
+$ uv pip show aws-cdk-lib
 ```
 
 ### 参考
