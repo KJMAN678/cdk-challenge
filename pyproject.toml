@@ -5,7 +5,8 @@ description = "CDK Challenge"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-    "aws-cdk-lib==2.215.0",
+    # "aws-cdk-lib==2.179.0", # node20.js
+    "aws-cdk-lib==2.197.0", # node22.js
     "constructs>=10.0.0,<11.0.0",
 ]
 

@@ -40,7 +40,9 @@ $ aws configure
 $ uv run cdk synth
 
 # デプロイされたスタックとローカルの差分を確認
-$ uv run cdk diff
+$ uv run cdk diff \
+  --profile $AWS_PROFILE_NAME \
+  --region ap-northeast-1
 
 # 初期設定
 $ uv run cdk bootstrap \
